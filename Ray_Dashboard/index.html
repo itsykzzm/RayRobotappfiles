@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray UI - Dashboard v2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="phone-container">
+        <header class="app-header">
+            <h1 class="neon-title-white">Dashboard</h1>
+        </header>
+
+        <div class="connection-card">
+            <img src="face_mini1.png" alt="Ray Face" class="robot-face-img">
+            <div class="connection-info">
+                <span class="label">Connection status</span>
+                <span class="status-text online">Ray Is Online</span>
+            </div>
+        </div>
+
+        <div class="device-status-card neon-border-blue">
+            <h3 class="neon-title-white left-align" style="font-size: 18px; margin-bottom: 5px;">Device Status</h3>
+            
+            <div class="status-row-custom is-charging" id="customBatteryRow">
+    <img src="battery-icon.png" class="status-custom-icon" alt="Battery"> 
+    <div class="status-controls-wrapper">
+        
+        <span class="custom-status-label">
+            <span class="charging-text">⚡ Charging...</span>
+            Charge level : <span id="customBatteryPercent">85%</span>
+        </span>
+        
+        <div class="battery-container">
+            <div class="battery-fill-neon" id="customBatteryFill" style="width: 85%;"></div>
+        </div>
+
+    </div>
+</div>
+
+            <div class="status-row-custom">
+                <img src="volume-icon.png" class="status-custom-icon" alt="Volume"> 
+                <div class="status-controls-wrapper">
+                    <span class="custom-status-label">Volume level : 100%</span>
+                    <div class="volume-container">
+                        <input type="range" class="volume-slider" min="0" max="100" value="100">
+                    </div>
+                </div>
+            </div>
+      <div style="display: flex; justify-content: space-between; width: 100%; align-items: center; margin-top: 15px; padding-top: 10px; border-top: 1px solid rgba(0, 229, 255, 0.2);">
+    <span class="personality-label">Current Personality:</span>
+    <span id="activePersonality" class="personality-trigger" onclick="toggleRobotPersonality()">Educational Ray</span>
+    </span>
+</div>
+
+        </div>
+
+        <div class="movement-card">
+            <h2 class="neon-title-white left-align">Control of movements</h2>
+            <div class="actions-circle-grid">
+                
+                <button class="circle-action-btn" data-action="forward">
+                    <div class="circle-outline">
+                        <img src="walk_icon1.png" alt="Forward" class="movement-img img-flip-forward">
+                    </div>
+                    <span>Walk Forward</span>
+                </button>
+
+                <button class="circle-action-btn" data-action="backward">
+                    <div class="circle-outline">
+                        <img src="walk_icon1.png" alt="Backward" class="movement-img img-flip-backward">
+                    </div>
+                    <span>Walk Backward</span>
+                </button>
+
+                <button class="circle-action-btn" data-action="wave">
+                    <div class="circle-outline">
+                        <img src="wave_icon1.png" alt="Wave" class="movement-img">
+                    </div>
+                    <span>Wave</span>
+                </button>
+
+                <button class="circle-action-btn" data-action="dance">
+                    <div class="circle-outline">
+                        <img src="dance_icon1.png" alt="Dance" class="movement-img">
+                    </div>
+                    <span>Dance</span>
+                </button>
+
+            </div>
+        </div>
+        
+        ...
+<!-- كل محتوى الصفحة -->
+
+      <div class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+        <div class="nav-icon-wrapper">
+            <img src="home_icon.png">
+        </div>
+        <span>Home</span>
+    </a>
+
+    <a href="conv.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="conv.png">
+        </div>
+        <span>Conversation</span>
+    </a>
+
+    <a href="Fases.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="prof.png">
+        </div>
+        <span>Personality</span>
+    </a>
+
+    <a href="settings.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="settings.png">
+        </div>
+        <span>Settings</span>
+    </a>
+</div>
+
+    </div>
+
+</div>
+    <script src="app.js"></script>
+</body>
+</html>

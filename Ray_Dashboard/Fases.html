@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray UI - Personality</title>
+    <style>
+        /* --- تصفير العناصر --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #030a1c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* --- حاوية الموبايل الرئيسية --- */
+        .phone-container {
+            width: 450px;
+            height: 840px;
+            background-color: #0d162d; 
+            border-radius: 35px;
+            position: relative;
+            padding: 25px 20px 95px 20px; /* مسافة مريحة فوق شريط التنقل */
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* 🔥 إخفاء بارات التحرك المزعجة تماماً مع الحفاظ على السكرول الذكي */
+        .phone-container::-webkit-scrollbar {
+            display: none;
+        }
+        .phone-container {
+            -ms-overflow-style: none;  /* لمتصفحات ميكروسوفت */
+            scrollbar-width: none;  /* لمتصفح فايرفوكس */
+        }
+
+        /* سحابة التوهج الخلفية */
+        .phone-container::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 50%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.15) 0%, transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- العناوين والفريمات --- */
+        .main-title-container {
+            text-align: center;
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        .header-title {
+            font-size: 22px;
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+
+        .shapes-frame {
+            border: 2px solid #00f0ff;
+            border-radius: 24px;
+            padding: 15px;
+            background: rgba(13, 22, 45, 0.8);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        .frame-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .grid-3-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .flex-2-columns {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .shape-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .flex-2-columns .shape-card {
+            width: 28%;
+        }
+
+        .img-box-black {
+            background: #000000;
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            width: 100%;
+            aspect-ratio: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .shape-card.active .img-box-black, 
+        .shape-card:hover .img-box-black {
+            border-color: #00f0ff;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .img-box-black img {
+            max-width: 90%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .card-label {
+            font-size: 10px;
+            font-weight: bold;
+            margin-top: 6px;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .expressions-frame {
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 15px;
+            background: rgba(13, 22, 45, 0.8);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            z-index: 2;
+        }
+
+        .grid-2-columns {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .expression-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .expression-box-black {
+            background: #000000;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            width: 100%;
+            aspect-ratio: 1.4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .expression-card:hover .expression-box-black {
+            border-color: #ffffff;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+        }
+
+        .expression-box-black img {
+            max-width: 105%;
+            max-height: 115%;
+            object-fit: contain;
+        }
+
+        .expression-label {
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        /* --- 🌟 شريط التنقل السفلي - نسخة الهوم الأصلية 100% --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #050b18; /* نفس درجة سواد الهوم */
+            border-top: 1.5px solid rgba(255, 255, 255, 0.03);
+            border-radius: 0 0 35px 35px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 15;
+            padding-bottom: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #5c6e88; /* رمادي خافت للأزرار الطافية */
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        /* حاوية الأيقونة - الأبعاد مطابقة تماماً لمستطيل الهوم المضيء */
+        .nav-icon-wrapper {
+            width: 56px;  /* القياس المثالي للمستطيل العريض */
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px; /* انحناء الـ Squircle الأصلي */
+            margin-bottom: 5px;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon-wrapper img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* تأثير التوهج واللون للأيقونة النشطة (Personality حالياً) */
+        .nav-item.active {
+            color: #00f0ff; /* تلوين النص بالـ Cyan */
+        }
+
+        .nav-item.active .nav-icon-wrapper {
+            border-color: #00f0ff;
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.6); /* نفس الـ Glow المضيء بالهوم */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="phone-container">
+        
+        <header class="main-title-container">
+            <h1 class="header-title">Face shapes & expressions</h1>
+        </header>
+        <div class="shapes-frame">
+            <h2 class="frame-title">Face shapes & facial expressions</h2>
+            
+            <div class="grid-3-columns">
+                <div class="shape-card">
+                    <div class="shape-card"></div>
+                    <div class="img-box-black">
+                        <img src="face_mini1.png" alt="Default Face">
+                    </div>
+                    <span class="card-label">Default Face</span>
+                </div>
+                <div class="shape-card">
+                    <div class="img-box-black">
+                        <img src="brush.png" alt="Brush INK">
+                    </div>
+                    <span class="card-label" style="color: #de9b72;">Brush INK</span>
+                </div>
+                <div class="shape-card">
+                    <div class="img-box-black">
+                        <img src="doodle.png" alt="Sticker Doodle">
+                    </div>
+                    <span class="card-label" style="color: #ff9ebb;">Sticker Doodle</span>
+                </div>
+            </div>
+
+            <div class="flex-2-columns">
+                <div class="shape-card">
+                    <div class="img-box-black">
+                        <img src="paper.png" alt="Paper Cutout">
+                    </div>
+                    <span class="card-label" style="color: #d2b48c;">Paper Cutout</span>
+                </div>
+                <div class="shape-card">
+                    <div class="img-box-black">
+                        <img src="liquid.png" alt="Liquid Blob">
+                    </div>
+                    <span class="card-label" style="color: #70d6ff;">Liquid Blob</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="expressions-frame">
+            <div class="grid-2-columns">
+                <div class="expression-card">
+                    <div class="expression-box-black">
+                        <img src="happy.png" alt="Happy">
+                    </div>
+                    <span class="expression-label">Happy</span>
+                </div>
+                <div class="expression-card">
+                    <div class="expression-box-black">
+                        <img src="sad.png" alt="Sad">
+                    </div>
+                    <span class="expression-label">Sad</span>
+                </div>
+                <div class="expression-card">
+                    <div class="expression-box-black">
+                        <img src="angry.png" alt="Angery">
+                    </div>
+                    <span class="expression-label">Angery</span>
+                </div>
+                <div class="expression-card">
+                    <div class="expression-box-black">
+                        <img src="sur.png" alt="Surprised">
+                    </div>
+                    <span class="expression-label">Surprised</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="home_icon.png">
+        </div>
+        <span>Home</span>
+    </a>
+
+    <a href="conv.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="conv.png">
+        </div>
+        <span>Conversation</span>
+    </a>
+
+    <a href="Fases.html" class="nav-item active">
+        <div class="nav-icon-wrapper">
+            <img src="prof.png">
+        </div>
+        <span>Personality</span>
+    </a>
+
+    <a href="settings.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="settings.png">
+        </div>
+        <span>Settings</span>
+    </a>
+</div>
+    </div>
+    <script>
+const shapeCards = document.querySelectorAll(".shape-card");
+
+shapeCards.forEach(card => {
+    card.addEventListener("click", () => {
+
+        // إزالة التحديد من الجميع
+        shapeCards.forEach(c => c.classList.remove("active"));
+
+        // تحديد العنصر المضغوط
+        card.classList.add("active");
+        });
+});
+// 1. تعريف المتغيرات والاتصال بالـ WebSocket (يكون فوق بالملف عادةً)
+const socket = new WebSocket('ws://[ESP32_IP]:81'); 
+
+// ... أي كود ثاني عندك بالصفحة ...
+
+// 2. كود الأزرار والوجوه (تخليه بالنهاية مثل ما تفضلت)
+const faceCards = document.querySelectorAll('.face-option-card');
+
+faceCards.forEach(card => {
+    card.addEventListener('click', function() {
+        // 1. إزالة كلاس active من كل الوجوه
+        faceCards.forEach(c => c.classList.remove('active'));
+        
+        // 2. إضافة كلاس active للوجه المختار حالياً
+        this.classList.add('active');
+        
+        // 3. إرسال اسم الوجه للـ ESP32 عبر الـ WebSocket والجيسون
+        const selectedFace = this.getAttribute('data-face-name'); 
+        
+        const facePayload = {
+            event: "change_face",
+            face: selectedFace
+        };
+        
+        if (socket && socket.readyState === WebSocket.OPEN) {
+            socket.send(JSON.stringify(facePayload));
+        }
+    });
+});
+</script>
+</body>
+</html>

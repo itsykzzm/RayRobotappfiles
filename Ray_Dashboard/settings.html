@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray UI - Cyberpunk Settings</title>
+    <style>
+        /* --- تصفير العناصر وتنظيم الشاشة --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #030a1c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* --- حاوية الموبايل مع الوجوه الطايرة بالخلفية --- */
+        .phone-container {
+            width: 450px;
+            height: 840px;
+            /* 🌟 استدعاء صورتك الأصلية كخلفية ممتدة بالكامل */
+            background-color: #0d162d; /* 👈 اكتب اللون الي يعجبك هنا (مثلاً كحلي غامق أو أسود) */
+            background-image: url('المحادثة.png');
+            background-size: cover;
+            background-size: cover;
+            background-position: center;
+            border-radius: 35px;
+            position: relative;
+            padding: 30px 20px 95px 20px;
+            display: flex;
+            flex-direction: column;
+            /* توجيه العناصر لتقعد بالوسط عمودياً */
+            justify-content: center; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        /* تأثير إضاءة علوي إضافي لزيادة الحيوية */
+        .phone-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- حاوية المحتوى الوسطي --- */
+        .settings-content-wrapper {
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 40px;
+    position: relative; /* لضمان ثبات الأيقونة بالنسبة للعنوان */
+}
+
+        /* الترس الدوار والمشع */
+        .settings-header svg {
+            animation: spin 10s linear infinite;
+            filter: drop-shadow(0 0 10px #00f0ff);
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* تلميع النيون للعنوان الرئيسي */
+        .settings-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: lowercase;
+            color: #ffffff;
+            /* 🌟 تأثير الـ Glow النيوني القوي مالتك */
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.9),
+                         0 0 20px rgba(0, 240, 255, 0.6),
+                         0 0 30px rgba(0, 240, 255, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- قائمة الخيارات بالوسط --- */
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+        }
+
+        /* كبسولة الخيار -midnight blue شفاف يلوق للخلفية */
+        .settings-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(9, 19, 39, 0.85); /* شفافية لتبين الوجوه وراها بلطافة */
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            padding: 18px 20px;
+            text-decoration: none;
+            color: #ffffff;
+            backdrop-filter: blur(4px); /* تغبيش خلف الكرت لزيادة الفخامة */
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* تأثير الحركة والتوهج عند حرك الماوس أو اللمس */
+        .settings-item:hover {
+            border-color: #00f0ff;
+            background: rgba(13, 27, 56, 0.95);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .item-left svg {
+            filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.2));
+        }
+
+        .item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .item-title {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .item-subtitle {
+            font-size: 11px;
+            color: #a0b3cf;
+        }
+
+        /* زر السهم الدائري الأبيض المتطابق مع لقطة الشاشة */
+        .arrow-btn {
+            width: 30px;
+            height: 30px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .settings-item:hover .arrow-btn {
+            transform: translateX(2px);
+        }
+
+        /* --- شريط التنقل السفلي الاحترافي - مربوط بالهوم وباقي النوافذ --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #050b18; 
+            border-top: 1.5px solid rgba(255, 255, 255, 0.03);
+            border-radius: 0 0 35px 35px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 10;
+            padding-bottom: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #5c6e88; 
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon-wrapper {
+            width: 56px;  
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px; 
+            margin-bottom: 5px;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon-wrapper img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* زر الإعدادات النشط والمشع بالنيون الأزرق الداكن */
+        .nav-item.active {
+            color: #00f0ff; 
+        }
+
+        .nav-item.active .nav-icon-wrapper {
+            border-color: #00f0ff;
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.6); 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div class="settings-content-wrapper">
+            
+            <header class="settings-header">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                <h1 class="settings-title">settings</h1>
+            </header>
+
+            <div class="settings-list">
+                
+                <a href="language.html" class="settings-item">
+                    <div class="item-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <div class="item-text">
+                            <span class="item-title">language</span>
+                            <span class="item-subtitle">Arabic & English</span>
+                        </div>
+                    </div>
+                    <div class="arrow-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="wifi.html" class="settings-item">
+                    <div class="item-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="3"></line>
+                        </svg>
+                        <div class="item-text">
+                            <span class="item-title">Wi-Fi Connection</span>
+                            <span class="item-subtitle">Connect Ray To The Internet</span>
+                        </div>
+                    </div>
+                    <div class="arrow-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+    <a href="index.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="home_icon.png">
+        </div>
+        <span>Home</span>
+    </a>
+
+    <a href="conv.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="conv.png">
+        </div>
+        <span>Conversation</span>
+    </a>
+
+    <a href="Fases.html" class="nav-item">
+        <div class="nav-icon-wrapper">
+            <img src="prof.png">
+        </div>
+        <span>Personality</span>
+    </a>
+
+    <a href="settings.html" class="nav-item active">
+        <div class="nav-icon-wrapper">
+            <img src="settings.png">
+        </div>
+        <span>Settings</span>
+    </a>
+</div>
+    </div>
+
+</body>
+</html>

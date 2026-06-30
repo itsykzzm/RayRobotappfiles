@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ray UI - Wi-Fi Connection</title>
+    <style>
+        /* --- تصفير وتنظيم أساسيات الشاشة --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #030a1c;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* --- حاوية الموبايل باللون المطلوب والخلفية الشفافة --- */
+        .phone-container {
+            width: 450px;
+            height: 840px;
+            /* 🌟 اللون المطلوب بالضبط */
+            background-color: #0d162d; 
+            /* استدعاء صورتك الشفافة فوق اللون */
+            background-image: url('المحادثة.png'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 35px;
+            position: relative;
+            padding: 25px 20px 95px 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+
+        /* --- 🔙 سهم الرجوع الاحترافي المحاط بالأبيض --- */
+        .back-container {
+            position: absolute;
+            top: 25px;
+            left: 20px;
+            z-index: 15;
+        }
+
+        .back-circle-btn {
+            width: 34px;
+            height: 34px;
+            background: transparent;
+            border: 2px solid #ffffff; /* الإطار الأبيض المحيط بالسهم */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+        }
+
+        .back-circle-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-2px);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+        }
+
+
+        
+        /* --- العنوان الرئيسي المشع --- */
+        .main-wifi-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 55px; /* مسافة إضافية عشان سهم الرجوع */
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(255, 255, 255, 0.8),
+                         0 0 20px rgba(0, 240, 255, 0.4);
+            z-index: 2;
+        }
+
+       /* --- 📦 كرت الفريم الرئيسي للواي فاي --- */
+        .wifi-card {
+            /* 🌟 سوينا الشفافية 0.35 بدل 0.85 حتى يصير شفاف حيل وتبين الوجوه */
+            background: rgba(6, 15, 36, 0.95); 
+            
+            /* 🌟 ضفنا تأثير تغبيش زجاجي خفيف يخلي الكرت فخم ومريح للعين */
+            backdrop-filter: blur(6px); 
+            -webkit-backdrop-filter: blur(6px); /* لدعم متصفحات أكثر */
+            
+            border: 1.5px solid rgba(255, 255, 255, 0.15); /* حدود بيضاء خفيفة تبرز الفريم */
+            border-radius: 24px;
+            padding: 22px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 2;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); /* ظل يعزل الكرت عن الخلفية */
+        }
+
+        /* هيدر الكرت الداخلي (الأيقونة والعنوان الصغير) */
+        .wifi-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        /* دائرة أيقونة الواي فاي الملونة بالأخضر/السيان الداكن */
+        .wifi-icon-badge {
+            width: 36px;
+            height: 36px;
+            background: #06283d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wifi-card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #7f95b3; /* لون باهت ومطفي مثل الصورة */
+        }
+
+        /* --- ✍️ حقول الإدخال الاحترافية متمركزة النصوص --- */
+        .wifi-input {
+            width: 100%;
+            height: 48px;
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px; /* كبسولة دائرية كاملة */
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            text-align: center; /* 👈 يخلي الـ Placeholder والكتابة بالوسط بالضبط */
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .wifi-input:focus {
+            border-color: #00f0ff;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* تغيير لون الـ Placeholder الداخلي */
+        .wifi-input::placeholder {
+            color: #7f95b3;
+            opacity: 0.8;
+        }
+
+        /* --- ⚡ زر الاتصال المضيء بالـ Cyan --- */
+        .connect-btn {
+            width: 100%;
+            height: 50px;
+            background: #00f0ff; /* لون السيان النيون الصافي */
+            border: none;
+            border-radius: 18px;
+            color: #000000; /* خط أسود غامق وواضح */
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .connect-btn:hover {
+            background: #00d8e6;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.7);
+            transform: translateY(-1px);
+        }
+
+        /* --- 📱 شريط التنقل السفلي الموحد (الـ Settings تبقى منورة) --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #050b18; 
+            border-top: 1.5px solid rgba(255, 255, 255, 0.03);
+            border-radius: 0 0 35px 35px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 10;
+            padding-bottom: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #5c6e88; 
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon-wrapper {
+            width: 56px;  
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px; 
+            margin-bottom: 5px;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon-wrapper img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        .nav-item.active {
+            color: #00f0ff; 
+        }
+
+        .nav-item.active .nav-icon-wrapper {
+            border-color: #00f0ff;
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.6); 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <!-- 🔙 حاوية زر الرجوع للاعدادات -->
+        <div class="back-container">
+            <a href="settings.html" class="back-circle-btn" title="Back to Settings">
+                <!-- سهم رجوع أبيض دقيق ونظيف SVG -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+        </div>
+
+        <!-- العنوان المشع العلوي -->
+        <h1 class="main-wifi-title">Connect Your wi-Fi with Rey</h1>
+
+        <!-- 📦 كرت إدخال بيانات الشبكة -->
+        <div class="wifi-card">
+            
+            <div class="wifi-card-header">
+                <!-- شارة أيقونة الواي فاي -->
+                <div class="wifi-icon-badge">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                        <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                        <line x1="12" y1="20" x2="12.01" y2="20" stroke-width="3"></line>
+                    </svg>
+                </div>
+                <span class="wifi-card-title">Wi-Fi connection</span>
+            </div>
+
+            <!-- الحقول المتموضعة في الوسط -->
+            <input type="text" placeholder="Network name" class="wifi-input">
+            <input type="password" placeholder="Password" class="wifi-input">
+
+            <!-- زر التوصيل النيوني -->
+            <button class="connect-btn">Connect The Robot</button>
+            
+        </div>
+
+        <!-- --- شريط التنقل السفلي الموحد (مربوط بكل النوافذ) --- -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <div class="nav-icon-wrapper"><img src="home_icon.png" alt="Home"></div>
+                <span>Home</span>
+            </a>
+            <a href="conversation.html" class="nav-item">
+                <div class="nav-icon-wrapper"><img src="conv.png" alt="Conversation"></div>
+                <span>Conversation</span>
+            </a>
+            <a href="personality.html" class="nav-item">
+                <div class="nav-icon-wrapper"><img src="prof.png" alt="Personality"></div>
+                <span>Personality</span>
+            </a>
+            <a href="settings.html" class="nav-item active">
+                <div class="nav-icon-wrapper"><img src="settings.png" alt="Settings"></div>
+                <span>settings</span>
+            </a>
+        </nav>
+
+    </div>
+<script>
+    document.querySelector('.connect-btn').addEventListener('click', function() {
+        // 1. سحب قيم اسم الشبكة والرمز السري من الحقول
+        const ssidInput = document.querySelectorAll('.wifi-input')[0];
+        const passwordInput = document.querySelectorAll('.wifi-input')[1];
+        
+        const ssid = ssidInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        // فحص إذا كان الحقل فارغ
+        if (ssid === "") {
+            alert("⚠️ يمعود اكتب اسم الشبكة أولاً!");
+            return;
+        }
+
+        // 2. تغيير شكل الزر حتى يبين للمستخدم إنه جاري الإرسال
+        const btn = this;
+        btn.innerText = "Connecting Ray...";
+        btn.style.background = "#5c6e88";
+        btn.disabled = true;
+
+        // 3. إرسال البيانات إلى الـ ESP32 (الآيبي الافتراضي للـ Access Point هو 192.168.4.1)
+        const url = 'http://192.168.4.1/set_wifi';
+        const params = `ssid=${encodeURIComponent(ssid)}&pass=${encodeURIComponent(password)}`;
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: params
+        })
+        .then(response => response.text())
+        .then(data => {
+            alert("✅ تم إرسال البيانات بنجاح! الروبوت Ray جاي يربط هسة.");
+            btn.innerText = "Connect The Robot";
+            btn.style.background = "#00f0ff";
+            btn.disabled = false;
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert("❌ ما گدرت اتصل بالروبوت! تأكد إنك مكنك وايفاي على شبكة Ray-Robot أولاً.");
+            btn.innerText = "Connect The Robot";
+            btn.style.background = "#00f0ff";
+            btn.disabled = false;
+        });
+    });
+</script>
+</div>
+</body>
+</html>

@@ -1,0 +1,614 @@
+/* استدعاء خط Cal Sans وتطبيقه على كامل الواجهة */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap'); 
+
+@font-face {
+    font-family: 'Cal Sans';
+    src: local('Cal Sans'), local('CalSans-SemiBold'), url('CalSans-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+}
+
+:root {
+    --bg-main: #0d162d;
+    --card-bg: #0F2754;
+    --neon-blue: #00D2FF;
+    --neon-green: #00E676;
+    --text-white: #FFFFFF;
+    --text-muted: #A0B6DF;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cal Sans', 'Outfit', sans-serif;
+}
+
+body {
+    background-color: #050E21;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* حاوية الموبايل - تم إضافة الصورة كخلفية مدمجة مع اللون */
+.phone-container {
+    width: 100%;
+    max-width: 450px; 
+    height: 840px;
+    
+    /* هنا تم دمج خلفية الوجوه المرفقة لتغطية الشاشة بالكامل بشكل متناسق */
+    background: var(--bg-main) url('المحادثة.png') no-repeat center / cover;
+    
+    border-radius: 35px;
+    padding: 25px 20px 120px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    gap: 20px;
+    
+}
+
+
+/* إخفاء شريط التمرير الافتراضي */
+.phone-container::-webkit-scrollbar {
+    width: 0px;
+}
+
+/* التوهج الأبيض الخاص بالعناوين الكبيرة */
+.neon-title-white {
+    color: var(--text-white);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.6), 0 0 20px rgba(255, 255, 255, 0.3);
+    align-self: flex-start;
+    width: 100%;
+    font-size: 24px;
+}
+
+.left-align {
+    text-align: left;
+}
+
+/* كرت حالة الاتصال: 388 * 120 */
+.connection-card {
+    width: 378px;
+    height: 102px;
+    background-color: var(--card-bg);
+    border: 2px #00D2FF  solid #000000;
+    border-radius: 20px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 500;
+}
+
+/* صورة الوجه: 116 * 67 */
+.robot-face-img {
+    width: 116px;
+    height: 67px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* جعل النصوص عمودية (Ray Is Online تحت الكلمة الرئيسية) */
+.connection-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.connection-info .label {
+    color: var(--neon-blue);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.connection-info .status-text {
+    color: var(--neon-green);
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 12px rgba(0, 230, 118, 0.6);
+    line-height: 1.2;
+}
+
+/* حافة نيون زرقاء متوهجة واحترافية لكرت حالة الجهاز */
+.neon-border-blue {
+    border: 2.5px solid var(--neon-blue) !important;
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.25), inset 0 0 15px rgba(0, 210, 255, 0.1);
+}
+
+/* كرت حالة الجهاز بحجمه الجديد وتوزيعه العمودي */
+.device-status-card {
+    width: 440px; 
+    height: 250px;
+    background-color: var(--card-bg);
+    border-radius: 22px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    
+}
+
+
+/* حاوية السطر (أيقونة يسار + نصوص وسلايدر يمين) */
+.status-row-custom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* حجم الأيقونات المخصصة على اليسار */
+.status-custom-icon {
+    width: 30px;         
+    height: 30px;
+    object-fit: contain;
+}
+
+/* حاوية النصوص والبارات (ترتيب عمودي: النص فوق والبار تحت) */
+.status-controls-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1; 
+}
+
+/* حجم خط العناوين (Charge level و Volume level) */
+.custom-status-label {
+    color: var(--text-white);
+    font-size: 13px;      
+    font-weight: 600;
+}
+
+/* حاوية وسلايدر الصوت المطور */
+.volume-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.volume-slider {
+    width: 50%;
+    accent-color: var(--neon-blue);
+}
+/* عكس الاتجاه: العناصر يمين والعناوين يسار */
+.row-reverse {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 330px;
+}
+
+.volume-slider {
+    flex: 3;
+    accent-color: var(--neon-blue);
+}
+
+.status-label {
+    color: var(--text-white);
+    font-size: 14px;
+}
+
+/* قسم الشخصية المدمج */
+.current-personality-embedded {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(22, 60, 122, 0.5);
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+}
+.current-personality-embedded .p-label { color: var(--text-muted); }
+.current-personality-embedded .p-value { color: var(--neon-blue); font-weight: bold; }
+
+.movement-card {
+    width: 440px;           /* نفس عرض كرت الـ Device Status ليتناسق التصميم */
+    background-color: var(--card-bg); /* لون الخلفية الداكن الداخلي */
+    border: 1.8px solid #163C7A;       /* لون الفريم أو الحدود الخارجية */
+    border-radius: 22px;    /* انحناء الحواف */
+    padding: 20px;          /* المسافة الداخلية لحماية العناصر */
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 10px;       /* مسافة تفصلها عن الكرت الذي فوقها */
+}
+/* شبكة أزرار الحركة الدائرية */
+.actions-circle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.circle-action-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.circle-outline {
+    width: 80px; 
+    height: 80px;
+    border: 2px solid var(--neon-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+    background-color: #071530;
+    transition: all 0.25s ease;
+}
+
+.circle-action-btn:hover .circle-outline {
+    box-shadow: 0 0 18px var(--neon-blue), inset 0 0 10px var(--neon-blue);
+    background-color: rgba(0, 210, 255, 0.1);
+}
+
+.movement-img {
+    width: 63px;
+    height: 63px;
+    object-fit: contain;
+}
+
+.img-flip-forward { transform: scaleX(1); }
+.img-flip-backward { transform: scaleX(-1); }
+
+.circle-action-btn span {
+    color: var(--text-white);
+    font-size: 10px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* ===== FIX BOTTOM BAR ===== */
+
+/* تصميم البار السفلي الثابت */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: #050a14; /* نفس اللون الداكن بالصورة */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #111a2e;
+    z-index: 999;
+    overflow: hidden;
+    box-sizing: border-box;
+    height: 10;
+    padding: 0 10px;
+}
+
+/* روابط الأزرار */
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none; /* لإزالة الخط تحت الرابط */
+    flex: 1;
+    transition: all 0.2s ease;
+}
+
+/* حاوية الأيقونة (الكبسولة) */
+.icon-container {
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease-in-out;
+    margin-bottom: 20px;
+}
+
+.nav-item svg {
+    width: 22px;
+    height: 22px;
+    fill: #64748b; /* لون الأيقونة الافتراضي غير النشط */
+    transition: fill 0.25s ease;
+}
+
+.nav-item span {
+    font-size: 11px;
+    color: #64748b; /* لون النص الافتراضي غير النشط */
+    font-weight: 500;
+    transition: color 0.25s ease;
+}
+
+/* ستايل الزر النشط (توهج النيون والكبسولة) */
+.nav-item.active .icon-container {
+    border-color: #00e5ff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.4), inset 0 0 4px rgba(0, 229, 255, 0.2);
+}
+
+.nav-item.active svg {
+    fill: #ffffff; /* الأيقونة داخل الكبسولة تصبح بيضاء */
+}
+
+.nav-item.active span {
+    color: #00e5ff; /* النص يصبح باللون السايان المتوهج */
+    font-weight: 600;
+}
+/* حاوية البطارية والنسبة */
+.battery-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+/* جسم البطارية الخارجي */
+.battery-icon {
+    width: 80px;
+    height: 35px;
+    border: 3px solid #ffffff;
+    border-radius: 6px;
+    padding: 2px;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* رأس البطارية الصغير */
+.battery-icon::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 12px;
+    background-color: #ffffff;
+    border-radius: 0 3px 3px 0;
+}
+
+/* مستوى الشحن الداخلي */
+.battery-level {
+    height: 100%;
+    background-color: #10b981; /* اللون الأخضر الافتراضي */
+    border-radius: 2px;
+    transition: width 0.5s ease-in-out; /* حركة ناعمة من تتغير النسبة */
+}
+
+/* أنميشن الشحن المتدفق (يجري داخل البطارية) */
+.battery-level.charging {
+    background: linear-gradient(90deg, #10b981, #6ee7b7, #10b981);
+    background-size: 200% 100%;
+    animation: battery-flow 1.5s infinite linear;
+}
+
+/* نص حالة الشحن */
+.charge-text {
+    font-size: 13px;
+    color: #00fff0;
+    margin-top: 5px;
+    animation: pulse-text 1.5s infinite ease-in-out;
+}
+
+/* حركة جريان الألوان */
+@keyframes battery-flow {
+    0% { background-position: 200% 0; }
+    100% { background-position: 0% 0; }
+}
+
+/* حركة وميض النص */
+@keyframes pulse-text {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+/* تنسيق الحاوية مالتك */
+.status-row-custom {
+    display: flex;
+    align-items: center;
+    gap: 0.5px;
+    padding: 0.5px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.status-custom-icon {
+    width: 30px;
+    height: auto;
+}
+
+.status-controls-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-grow: 1;
+}
+
+/* نص حالة البطارية */
+.custom-status-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* كلمة Charging.. مخفية افتراضياً وتظهر فقط وقت الشحن */
+.custom-status-label .charging-text {
+    display: none;
+    color: #00ffcc; /* أخضر نيون مشع */
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+    margin-left: 5px;
+}
+
+/* مجرى البار الخارجي */
+.battery-container {
+    width: 100%;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 229, 255, 0.15);
+}
+
+/* البار الداخلي النيون (حالة البطارية العادية - أزرق ثابت) */
+.battery-fill-neon {
+    height: 100%;
+    background-color: #00e5ff; /* أزرق نيون متناسق ويا تصميمك */
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+    border-radius: 6px;
+    width: 20%; 
+    transition: width 0.5s ease-in-out;
+}
+
+/* ============================================================ */
+/* ⚡ الأنميشن والشغل الذكي من تتشكل الشاحنة (كلاس is-charging) ⚡ */
+/* ============================================================ */
+
+/* 1. إظهار كلمة Charging... بصف النسبة */
+.status-row-custom.is-charging .charging-text {
+    display: inline-block;
+}
+
+/* 2. تحويل البار إلى ويف نيون متحرك (زيادة التوهج وجريان الألوان) */
+.status-row-custom.is-charging .battery-fill-neon {
+    background: linear-gradient(90deg, #00e5ff, #00ffcc, #00e5ff);
+    background-size: 200% 100%;
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.9); /* توهج أقوى وقت الشحن */
+    animation: neon-energy-flow 1.5s infinite linear;
+}
+
+/* أنميشن تدفق الطاقة الكهربائية داخل البار */
+@keyframes neon-energy-flow {
+    0% { background-position: 200% 0; }
+    100% { background-position: 0% 0; }
+}
+/* تنسيق السطر بالكامل */
+.personality-interactive-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 229, 255, 0.1); /* خط فاصل ناعم ويفصلها عن الصوت */
+}
+
+.personality-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+/* الزر النيون النصي */
+.home-btn-neon {
+    color: #00e5ff; /* اللون الأزرق النيون مالتك */
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+    transition: all 0.3s ease;
+}
+
+/* تأثير التوهج عند تمرير الماوس */
+.personality-btn-neon:hover {
+    color: #00ffcc; /* يكلب أخضر نيون ناعم */
+    border-color: rgba(0, 255, 204, 0.3);
+    background: rgba(0, 255, 204, 0.05);
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.8);
+}
+/* --- 🌟 شريط التنقل السفلي - نسخة الهوم الأصلية 100% --- */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: #050b18; /* نفس درجة سواد الهوم */
+            border-top: 1.5px solid rgba(255, 255, 255, 0.03);
+            border-radius: 0 0 35px 35px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 15;
+            padding-bottom: 12px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #5c6e88; /* رمادي خافت للأزرار الطافية */
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        /* حاوية الأيقونة - الأبعاد مطابقة تماماً لمستطيل الهوم المضيء */
+        .nav-icon-wrapper {
+            width: 56px;  /* القياس المثالي للمستطيل العريض */
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px; /* انحناء الـ Squircle الأصلي */
+            margin-bottom: 5px;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-icon-wrapper img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+
+        /* تأثير التوهج واللون للأيقونة النشطة (Personality حالياً) */
+        .nav-item.active {
+            color: #00f0ff; /* تلوين النص بالـ Cyan */
+        }
+
+        .nav-item.active .nav-icon-wrapper {
+            border-color: #00f0ff;
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.6); /* نفس الـ Glow المضيء بالهوم */
+        }
+        /* تأثيرات الشخصية */
+.personality-trigger {
+    color: #00e5ff;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* أنميشن عند مرور الماوس */
+.personality-trigger:hover {
+    background: rgba(0, 229, 255, 0.1);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+/* أنميشن بسيط عند الضغط (كليك) */
+.personality-trigger:active {
+    transform: scale(0.95);
+    text-shadow: 0 0 15px #00e5ff;
+}

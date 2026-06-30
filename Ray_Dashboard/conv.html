@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray - Conversation</title>
+<link rel="stylesheet" href="conv.css">
+</head>
+<body>
+<div class="phone-container">
+    <h1 class="page-title">
+        Conversation
+    </h1>
+    <!-- CHAT AREA -->
+    <div id="chat-box" class="chat-box">
+        <div class="message ray">
+            <div class="bubble">Hello 👋<br>I am Ray.<br>How can I help you?</div></div>
+
+
+    </div>
+
+
+
+
+    <!-- TYPING -->
+
+    <div id="typing" class="typing">
+
+        Ray is typing...
+
+    </div>
+
+
+
+
+    <!-- TOOLS -->
+
+    <div class="chat-tools">
+
+
+        <button onclick="clearChat()">
+
+            🗑
+
+        </button>
+
+
+        <button onclick="voiceInput()">
+
+            🎤
+
+        </button>
+
+
+    </div>
+
+
+
+
+
+    <!-- INPUT -->
+
+
+    <div class="chat-input-area">
+
+
+        <input
+
+        id="message"
+
+        type="text"
+
+        placeholder="Talk with Ray..."
+
+        >
+
+
+
+        <button onclick="sendMessage()">
+
+            Send
+
+        </button>
+
+
+    </div>
+
+
+
+
+
+
+
+    <!-- NAV BAR -->
+
+
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <div class="nav-icon-wrapper">
+                <img src="home_icon.png">
+            </div>
+            <span>Home</span>
+        </a>
+        <a href="conv.html" class="nav-item active">
+            <div class="nav-icon-wrapper">
+                <img src="conv.png">
+            </div>
+            <span>Conversation</span></a>
+            <a href="Fases.html" class="nav-item">
+                <div class="nav-icon-wrapper">
+                    <img src="prof.png">
+
+
+            </div><span>Personality</span></a>
+            <a href="settings.html" class="nav-item">
+                <div class="nav-icon-wrapper">
+                    <img src="settings.png">
+                </div><span>Settings</span></a>
+            </div>
+        </div>
+        <script src="conv.js"></script>
+    </body>
+    </html>
